@@ -1,0 +1,10 @@
+{
+  "name": "@myapp/shared",
+  "version": "0.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "scripts": {},
+  "dependencies": {
+    "zod": "^4.3.6"
+  }
+}

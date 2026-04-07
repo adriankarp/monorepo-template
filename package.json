@@ -1,0 +1,50 @@
+{
+  "name": "myapp",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Full-stack TypeScript monorepo template",
+  "scripts": {
+    "dev": "pnpm --parallel -r run dev",
+    "dev:api": "pnpm --filter @myapp/api dev",
+    "dev:web": "pnpm --filter @myapp/web dev",
+    "build:web": "pnpm --filter @myapp/web build",
+    "lint": "eslint packages/*/src",
+    "lint:web": "pnpm --filter @myapp/web lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:api": "pnpm --filter @myapp/api test",
+    "db:migrate": "pnpm --filter @myapp/api db:migrate",
+    "db:seed": "pnpm --filter @myapp/api db:seed",
+    "db:studio": "pnpm --filter @myapp/api db:studio",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "packages/{api,shared}/**/*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "packages/web/**/*.{ts,tsx,mjs}": [
+      "prettier --write"
+    ],
+    "*.{json,md,yaml,yml}": [
+      "prettier --write"
+    ]
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "devDependencies": {
+    "@commitlint/cli": "^20.5.0",
+    "@commitlint/config-conventional": "^20.5.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.5.2",
+    "eslint": "^10.2.0",
+    "eslint-config-prettier": "^10.1.8",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.8.1",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.58.0"
+  }
+}
